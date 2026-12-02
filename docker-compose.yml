@@ -96,11 +96,14 @@ services:
       - aurora
     environment:
       AURORA_DOMAIN: ${AURORA_DOMAIN}
-    command: caddy reverse-proxy --from ${AURORA_DOMAIN} --to aurora:4317
+      LLM_DOMAIN: ${LLM_DOMAIN}
+    command: caddy run --config /etc/caddy/Caddyfile
     ports:
       - "${PRIVATE_IP:-0.0.0.0}:80:80"
       - "${PRIVATE_IP:-0.0.0.0}:443:443"
     volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../jarvis-chat/deploy/caddy/chat.caddy:/etc/caddy/chat.caddy:ro
       - caddy_data:/data
     mem_limit: 128m
 

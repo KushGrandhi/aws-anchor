@@ -1,0 +1,9 @@
+import /etc/caddy/chat.caddy
+
+{$AURORA_DOMAIN} {
+	reverse_proxy aurora:4317
+}
+
+llm.{$LLM_DOMAIN} {
+	reverse_proxy gateway:5000
+}
