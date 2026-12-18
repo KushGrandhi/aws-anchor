@@ -97,6 +97,10 @@ services:
     environment:
       AURORA_DOMAIN: ${AURORA_DOMAIN}
       LLM_DOMAIN: ${LLM_DOMAIN}
+    # OPENCODE_BASIC_AUTH: the chat engine's Basic auth, injected after the passkey gate (chat.caddy). Not in git.
+    env_file:
+      - path: .env.caddy
+        required: false
     command: caddy run --config /etc/caddy/Caddyfile
     ports:
       - "${PRIVATE_IP:-0.0.0.0}:80:80"
