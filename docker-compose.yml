@@ -108,6 +108,8 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ../jarvis-chat/deploy/caddy/chat.caddy:/etc/caddy/chat.caddy:ro
+      - ../jarvis-agent/deploy/caddy/agent.caddy:/etc/caddy/agent.caddy:ro
+      - ../agent-web:/srv/agent-web:ro
       - caddy_data:/data
     mem_limit: 128m
 

@@ -1,4 +1,5 @@
 import /etc/caddy/chat.caddy
+import /etc/caddy/agent.caddy
 
 {$AURORA_DOMAIN} {
 	reverse_proxy aurora:4317
