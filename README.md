@@ -208,6 +208,7 @@ Anyone holding a link can use that workspace: one link per app or person, revoke
    `docker compose up -d aurora && docker compose --profile domain up -d caddy`.
 Caddy's routes are in `Caddyfile`: aurora, `llm.<LLM_DOMAIN>` → the LLM gateway, and the chat site, which it
 imports from `../jarvis-chat/deploy/caddy/chat.caddy` (so jarvis-chat must be cloned next to this repo).
+The agent site (`agent.kgai.pro`) is imported the same way from `../jarvis-agent/deploy/caddy/agent.caddy` and serves the web app's build from `../agent-web` (written by jarvis-agent-web's `deploy/deploy.sh`); clone both next to this repo.
 Caddy gets the certificate itself and writes no access logs. Keep Funnel on so links already shared keep working;
 personal links work on either address (same secret, new host).
 
