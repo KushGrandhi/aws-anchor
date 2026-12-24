@@ -209,6 +209,16 @@ Anyone holding a link can use that workspace: one link per app or person, revoke
 Caddy's routes are in `Caddyfile`: aurora, `llm.<LLM_DOMAIN>` → the LLM gateway, and the chat site, which it
 imports from `../jarvis-chat/deploy/caddy/chat.caddy` (so jarvis-chat must be cloned next to this repo).
 The agent site (`agent.kgai.pro`) is imported the same way from `../jarvis-agent/deploy/caddy/agent.caddy` and serves the web app's build from `../agent-web` (written by jarvis-agent-web's `deploy/deploy.sh`); clone both next to this repo.
+Agent site settings for Caddy (jarvis-agent `deploy/anchor/README.md`, "Gate secret"): `JA_GATE_SECRET` goes in `.env.caddy`
+(mode 600, not in git; the file's other lines stay as they are), and the same value in jarvis-agent's `keys/gate_secret`:
+```bash
+S=$(openssl rand -hex 32)
+touch .env.caddy && chmod 600 .env.caddy && printf 'JA_GATE_SECRET=%s\n' "$S" >> .env.caddy
+printf '%s\n' "$S" | sudo install -m 600 -o 1000 -g 1000 /dev/stdin ../jarvis-agent/deploy/anchor/keys/gate_secret; unset S
+docker compose --profile domain up -d caddy      # Caddy first, then the agent service
+```
+`AGENT_ACCESS` (`public`, the default, or `tailnet`) and `JA_TAILNET_EXTRA` (normally empty) are optional lines in `.env`.
+Never write an empty `AGENT_ACCESS=` (least of all in `.env.caddy`, which Caddy reads directly): Caddy then refuses its whole config and every site on it goes down. The compose default turns an empty value into `public`.
 Caddy gets the certificate itself and writes no access logs. Keep Funnel on so links already shared keep working;
 personal links work on either address (same secret, new host).
 
