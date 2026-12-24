@@ -97,7 +97,12 @@ services:
     environment:
       AURORA_DOMAIN: ${AURORA_DOMAIN}
       LLM_DOMAIN: ${LLM_DOMAIN}
+      # agent.kgai.pro (jarvis-agent deploy/caddy/agent.caddy). AGENT_ACCESS picks the snippet agent_access_<value>:
+      # public | tailnet. An empty value breaks every site on this Caddy, so keep the default form.
+      AGENT_ACCESS: ${AGENT_ACCESS:-public}
+      JA_TAILNET_EXTRA: ${JA_TAILNET_EXTRA:-}
     # OPENCODE_BASIC_AUTH: the chat engine's Basic auth, injected after the passkey gate (chat.caddy). Not in git.
+    # JA_GATE_SECRET: the agent's gate secret ({env.JA_GATE_SECRET} in agent.caddy), also in this file, never inline.
     env_file:
       - path: .env.caddy
         required: false
